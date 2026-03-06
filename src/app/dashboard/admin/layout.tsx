@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Link from 'next/link';
 import { 
@@ -67,7 +66,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </Button>
           </Link>
           <Link href="/logout">
-            <Button variant="ghost" className="w-full justify-start gap-3 text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 font-bold h-12 rounded-xl">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-rose-400 hover:text-rose-300 hover:bg-rose-50/10 font-bold h-12 rounded-xl">
               <LogOut className="h-4 w-4" />
               Logout
             </Button>
@@ -93,11 +92,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Separator orientation="vertical" className="h-8" />
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-black text-slate-900">Jaswinder Singh</p>
+                <p className="text-xs font-black text-slate-900">Hardeep</p>
                 <p className="text-[10px] text-muted-foreground font-bold">Platform Admin</p>
               </div>
               <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-primary/20">
-                JS
+                H
               </div>
             </div>
           </div>

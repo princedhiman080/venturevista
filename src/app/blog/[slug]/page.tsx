@@ -1,4 +1,3 @@
-
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
@@ -48,7 +47,7 @@ const blogPosts = {
       <p>As you scale, your company culture becomes the glue that holds everything together. Hire people who align with your values and provide them with the tools and autonomy they need to succeed.</p>
     `,
     category: 'Business Strategy',
-    author: 'Jaswinder Singh',
+    author: 'Hardeep',
     date: 'March 02, 2024',
     image: 'https://picsum.photos/seed/blog1/1200/600',
     readTime: '15 min read',
@@ -101,12 +100,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Clock className="h-4 w-4" />
                 <span>{post.readTime}</span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {post.tags.slice(0, 3).map(tag => (
-                  <span key={tag} className="text-[10px] uppercase tracking-wider text-primary">
-                    #{tag}
-                  </span>
-                ))}
+              <div className="flex items-center gap-2">
+                <User className="h-4 w-4" />
+                <span>{post.author}</span>
               </div>
             </div>
           </div>
