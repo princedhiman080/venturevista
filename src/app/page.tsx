@@ -1,3 +1,4 @@
+
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/home/Hero';
 import { Footer } from '@/components/layout/Footer';
@@ -9,9 +10,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const featuredListings = [
-  { id: '1', title: 'The Modern Bistro', businessName: 'The Modern Bistro', shortDescription: 'An upscale dining experience in the heart of the city with locally sourced ingredients.', locationId: 'new-york', featuredImage: 'https://picsum.photos/seed/biz1/600/400', phone: '+1 212-555-0123' },
-  { id: '2', title: 'Cloud Tech Solutions', businessName: 'Cloud Tech Solutions', shortDescription: 'Leading cloud infrastructure and cybersecurity services for enterprise clients.', locationId: 'london', featuredImage: 'https://picsum.photos/seed/biz2/600/400', phone: '+44 20 7946 0123' },
-  { id: '3', title: 'Grand Plaza Hotel', businessName: 'Grand Plaza Hotel', shortDescription: 'Five-star luxury accommodation with panoramic city views and world-class spa.', locationId: 'tokyo', featuredImage: 'https://picsum.photos/seed/biz3/600/400', phone: '+81 3-5555-0123' },
+  { id: '1', title: 'The Modern Bistro', businessName: 'The Modern Bistro', shortDescription: 'An upscale dining experience in the heart of the city with locally sourced ingredients.', locationId: 'new-york', featuredImage: 'https://picsum.photos/seed/biz1/600/400', phone: '+1 212-555-0123', categoryId: 'restaurants' },
+  { id: '2', title: 'Cloud Tech Solutions', businessName: 'Cloud Tech Solutions', shortDescription: 'Leading cloud infrastructure and cybersecurity services for enterprise clients.', locationId: 'london', featuredImage: 'https://picsum.photos/seed/biz2/600/400', phone: '+44 20 7946 0123', categoryId: 'tech' },
+  { id: '3', title: 'Grand Plaza Hotel', businessName: 'Grand Plaza Hotel', shortDescription: 'Five-star luxury accommodation with panoramic city views and world-class spa.', locationId: 'tokyo', featuredImage: 'https://picsum.photos/seed/biz3/600/400', phone: '+81 3-5555-0123', categoryId: 'hotels' },
 ];
 
 const categories = [
@@ -56,7 +57,7 @@ export default function Home() {
         </section>
 
         {/* Featured Listings */}
-        <section className="py-20 bg-secondary/30">
+        <section className="py-20 bg-slate-50">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
               <div>
@@ -64,12 +65,12 @@ export default function Home() {
                 <p className="text-muted-foreground max-w-xl">Hand-picked top-rated businesses that provide exceptional services and quality products.</p>
               </div>
               <Link href="/all/all">
-                <Button variant="outline" className="rounded-xl border-primary text-primary hover:bg-primary hover:text-white font-bold transition-all">
+                <Button variant="outline" className="rounded-xl border-primary text-primary hover:bg-primary hover:text-white font-bold transition-all h-12 px-8">
                   View All Listings
                 </Button>
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-6 max-w-5xl mx-auto">
               {featuredListings.map((listing) => (
                 <ListingCard key={listing.id} listing={listing} />
               ))}
@@ -117,14 +118,14 @@ export default function Home() {
         <section className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <div className="flex justify-between items-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold font-headline">Latest from our Blog</h2>
+              <h2 className="text-3xl md:text-4xl font-bold font-headline text-slate-900">Latest from our Blog</h2>
               <Link href="/blog" className="text-primary font-bold flex items-center gap-2 hover:underline">
                 View All <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[1, 2, 3].map((i) => (
-                <Card key={i} className="overflow-hidden border-none bg-secondary/20 hover:bg-secondary/40 transition-colors">
+                <Card key={i} className="overflow-hidden border-none bg-slate-50 hover:bg-slate-100 transition-colors">
                   <div className="relative h-48">
                     <Image
                       src={`https://picsum.photos/seed/blog${i}/800/600`}
@@ -135,13 +136,13 @@ export default function Home() {
                   </div>
                   <CardContent className="p-6">
                     <span className="text-xs font-bold text-accent uppercase tracking-widest mb-2 block">Business Strategy</span>
-                    <h3 className="text-xl font-bold font-headline mb-3 hover:text-primary transition-colors cursor-pointer">
+                    <h3 className="text-xl font-bold font-headline mb-3 hover:text-primary transition-colors cursor-pointer text-slate-900">
                       How to scale your small business in 2024
                     </h3>
-                    <p className="text-muted-foreground text-sm line-clamp-2 mb-4">
+                    <p className="text-muted-foreground text-sm line-clamp-2 mb-4 font-medium">
                       Discover the latest trends and techniques to grow your audience and increase revenue in the modern marketplace.
                     </p>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground font-bold">
                       <BookOpen className="h-3 w-3" />
                       <span>5 min read</span>
                       <span className="mx-1">•</span>

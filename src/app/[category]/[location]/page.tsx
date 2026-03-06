@@ -28,7 +28,7 @@ export default async function SearchResultsPage({ params }: SearchPageProps) {
   return (
     <>
       <Navbar />
-      <div className="bg-secondary/20 py-10 border-b">
+      <div className="bg-slate-100 py-10 border-b">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
@@ -39,10 +39,10 @@ export default async function SearchResultsPage({ params }: SearchPageProps) {
                 <span>/</span>
                 <span className="capitalize">{location.replace('-', ' ')}</span>
               </nav>
-              <h1 className="text-3xl md:text-4xl font-extrabold font-headline capitalize">
+              <h1 className="text-3xl md:text-4xl font-extrabold font-headline capitalize text-slate-900">
                 {category.replace('-', ' ')} in {location.replace('-', ' ')}
               </h1>
-              <p className="text-muted-foreground mt-2">Showing the top results for your search criteria.</p>
+              <p className="text-muted-foreground mt-2 font-medium">Showing the top verified results for your search criteria.</p>
             </div>
           </div>
         </div>
@@ -50,43 +50,8 @@ export default async function SearchResultsPage({ params }: SearchPageProps) {
 
       <main className="container mx-auto px-4 py-10">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Main Content */}
-          <div className="flex-1">
-            <div className="flex items-center justify-between mb-8">
-              <span className="font-semibold text-sm">Found {mockListings.length} Results</span>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-muted-foreground">Sort By:</span>
-                <Select defaultValue="newest">
-                  <SelectTrigger className="w-40 bg-white">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="newest">Newest First</SelectItem>
-                    <SelectItem value="rating">Top Rated</SelectItem>
-                    <SelectItem value="popular">Most Popular</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {mockListings.map((listing) => (
-                <ListingCard key={listing.id} listing={listing} />
-              ))}
-            </div>
-
-            {/* Pagination */}
-            <div className="mt-12 flex justify-center gap-2">
-              <Button variant="outline" disabled>Previous</Button>
-              <Button variant="outline" className="bg-primary text-white border-primary hover:bg-primary/90">1</Button>
-              <Button variant="outline">2</Button>
-              <Button variant="outline">3</Button>
-              <Button variant="outline">Next</Button>
-            </div>
-          </div>
-
           {/* Sidebar */}
-          <aside className="w-full lg:w-80 space-y-8">
+          <aside className="w-full lg:w-80 space-y-8 order-2 lg:order-1">
             <Card className="border-none shadow-sm overflow-hidden bg-white">
               <CardHeader className="bg-primary text-white">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -123,43 +88,53 @@ export default async function SearchResultsPage({ params }: SearchPageProps) {
                       </SelectContent>
                     </Select>
                   </div>
-                  <Button className="w-full bg-accent hover:bg-accent/90 text-white font-bold">Update Results</Button>
+                  <Button className="w-full bg-accent hover:bg-accent/90 text-white font-bold h-12 rounded-xl">Update Results</Button>
                 </div>
               </CardContent>
             </Card>
 
             {/* Ad Box */}
             <div className="rounded-xl overflow-hidden shadow-sm border bg-white">
-              <div className="bg-muted p-2 text-[10px] text-center text-muted-foreground font-bold uppercase tracking-widest">Advertisement</div>
-              <div className="p-8 border-t border-dashed border-muted-foreground/20 text-center">
-                <span className="text-muted-foreground italic text-sm">Ad Placement Space</span>
+              <div className="bg-slate-50 p-2 text-[10px] text-center text-muted-foreground font-bold uppercase tracking-widest">Advertisement</div>
+              <div className="p-8 border-t border-dashed border-slate-200 text-center">
+                <span className="text-slate-400 italic text-sm font-medium">Your Ad Placement Space</span>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Content */}
+          <div className="flex-1 order-1 lg:order-2">
+            <div className="flex items-center justify-between mb-8">
+              <span className="font-bold text-slate-900">Found {mockListings.length} Results</span>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground font-medium">Sort By:</span>
+                <Select defaultValue="newest">
+                  <SelectTrigger className="w-40 bg-white border-none shadow-sm">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="newest">Newest First</SelectItem>
+                    <SelectItem value="rating">Top Rated</SelectItem>
+                    <SelectItem value="popular">Most Popular</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
-            {/* Category Info */}
-            <Card className="border-none shadow-sm bg-white">
-              <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Info className="h-5 w-5 text-primary" /> About {category.replace('-', ' ')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                Finding the best {category.replace('-', ' ')} in {location.replace('-', ' ')} is easy with VentureVista. Our community-vetted directory highlights top-rated professionals and businesses tailored to your specific needs.
-              </CardContent>
-            </Card>
-          </aside>
-        </div>
+            <div className="grid grid-cols-1 gap-4">
+              {mockListings.map((listing) => (
+                <ListingCard key={listing.id} listing={listing} />
+              ))}
+            </div>
 
-        {/* SEO Text Content Section */}
-        <div className="mt-20 p-10 bg-white rounded-3xl border shadow-sm">
-          <h2 className="text-2xl font-bold mb-6 font-headline">The Best {category.replace('-', ' ')} Experience in {location.replace('-', ' ')}</h2>
-          <div className="prose prose-slate max-w-none text-muted-foreground space-y-4">
-            <p>
-              When searching for {category.replace('-', ' ')} in {location.replace('-', ' ')}, it is crucial to find a partner you can trust. Our platform evaluates businesses based on customer satisfaction, history, and service quality.
-            </p>
-            <p>
-              Whether you are a local resident or visiting {location.replace('-', ' ')}, this guide provides comprehensive insights into the most reputable {category.replace('-', ' ')} available today. Explore our curated listings to find the perfect match for your requirements.
-            </p>
+            {/* Pagination */}
+            <div className="mt-12 flex justify-center gap-2">
+              <Button variant="outline" className="rounded-xl h-10 px-4" disabled>Previous</Button>
+              <Button variant="outline" className="rounded-xl h-10 px-4 bg-primary text-white border-primary hover:bg-primary/90">1</Button>
+              <Button variant="outline" className="rounded-xl h-10 px-4">2</Button>
+              <Button variant="outline" className="rounded-xl h-10 px-4">3</Button>
+              <Button variant="outline" className="rounded-xl h-10 px-4">Next</Button>
+            </div>
           </div>
         </div>
       </main>
