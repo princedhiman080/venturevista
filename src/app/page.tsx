@@ -1,4 +1,3 @@
-
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/home/Hero';
 import { Footer } from '@/components/layout/Footer';
@@ -8,7 +7,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Star, Globe, ShieldCheck, Zap, Grid, BookOpen } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const featuredListings = [
   { id: '1', title: 'The Modern Bistro', businessName: 'The Modern Bistro', shortDescription: 'An upscale dining experience in the heart of the city with locally sourced ingredients.', locationId: 'new-york', featuredImage: 'https://picsum.photos/seed/biz1/600/400', phone: '+1 212-555-0123' },
@@ -94,7 +92,7 @@ export default function Home() {
                   </Button>
                 </Link>
                 <Link href="/about">
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 px-8 rounded-xl h-14 text-lg">
+                  <Button size="lg" variant="ghost" className="border border-white text-white hover:bg-white/10 px-8 rounded-xl h-14 text-lg bg-transparent">
                     Learn More
                   </Button>
                 </Link>
