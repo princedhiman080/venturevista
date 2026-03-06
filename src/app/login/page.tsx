@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { LogIn, Github, Mail } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -85,24 +85,6 @@ export default function LoginPage() {
                 </Button>
               </form>
             </Form>
-
-            <div className="relative my-8">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-100"></span>
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-2 text-muted-foreground font-bold tracking-widest">Or continue with</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <Button variant="outline" className="h-12 rounded-xl border-slate-200 gap-2 font-bold hover:bg-slate-50">
-                <Github className="h-4 w-4" /> GitHub
-              </Button>
-              <Button variant="outline" className="h-12 rounded-xl border-slate-200 gap-2 font-bold hover:bg-slate-50">
-                <Mail className="h-4 w-4" /> Google
-              </Button>
-            </div>
 
             <p className="mt-8 text-center text-sm text-muted-foreground font-medium">
               Don't have an account?{' '}
