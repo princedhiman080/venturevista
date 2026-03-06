@@ -1,7 +1,7 @@
 
 "use client"
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -11,9 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Sparkles, Image as ImageIcon, Plus, Info, Globe, Phone, MessageSquare } from 'lucide-react';
-import { suggestListingContent } from '@/ai/flows/ai-suggest-listing-content';
-import { refineListingDescription } from '@/ai/flows/refine-listing-description-flow';
+import { Image as ImageIcon, Plus, Info, Globe, Phone, MessageSquare } from 'lucide-react';
 
 const listingSchema = z.object({
   businessName: z.string().min(2, 'Business name is required'),
@@ -28,8 +26,6 @@ const listingSchema = z.object({
 
 export default function AddListingPage() {
   const { toast } = useToast();
-  const [isSuggesting, setIsSuggesting] = useState(false);
-  const [isRefining, setIsRefining] = useState(false);
 
   const form = useForm<z.infer<typeof listingSchema>>({
     resolver: zodResolver(listingSchema),
@@ -42,53 +38,6 @@ export default function AddListingPage() {
       websiteUrl: '',
     },
   });
-
-  const handleAISuggest = async () => {
-    const businessName = form.getValues('businessName');
-    const category = form.getValues('category');
-
-    if (!businessName || !category) {
-      toast({
-        variant: "destructive",
-        title: "Missing Information",
-        description: "Please enter Business Name and Category first for AI suggestions.",
-      });
-      return;
-    }
-
-    setIsSuggesting(true);
-    try {
-      const result = await suggestListingContent({ businessName, category });
-      form.setValue('title', result.seoTitle);
-      toast({
-        title: "AI Suggestion Applied",
-        description: "We've optimized your listing title using AI.",
-      });
-    } catch (err) {
-      toast({ variant: "destructive", title: "AI Error", description: "Failed to get suggestions." });
-    } finally {
-      setIsSuggesting(false);
-    }
-  };
-
-  const handleAIRefine = async () => {
-    const description = form.getValues('description');
-    if (description.length < 20) {
-      toast({ variant: "destructive", title: "Short Description", description: "Write at least 20 characters before refining." });
-      return;
-    }
-
-    setIsRefining(true);
-    try {
-      const result = await refineListingDescription({ shortDescription: description });
-      form.setValue('description', result.refinedDescription);
-      toast({ title: "AI Refinement Applied", description: "Your description is now more engaging and detailed." });
-    } catch (err) {
-      toast({ variant: "destructive", title: "AI Error", description: "Failed to refine description." });
-    } finally {
-      setIsRefining(false);
-    }
-  };
 
   const onSubmit = (data: z.infer<typeof listingSchema>) => {
     toast({
@@ -174,26 +123,14 @@ export default function AddListingPage() {
 
             <div className="space-y-6">
               <h2 className="text-lg font-bold flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-accent" /> Listing Content
+                <ImageIcon className="h-5 w-5 text-primary" /> Listing Content
               </h2>
               <FormField
                 control={form.control}
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="flex items-center justify-between mb-1">
-                      <FormLabel className="mb-0">Listing Title (SEO)</FormLabel>
-                      <Button 
-                        type="button" 
-                        variant="ghost" 
-                        size="sm" 
-                        className="h-7 text-[10px] font-bold text-accent hover:text-accent border border-accent/20 rounded-full gap-1"
-                        onClick={handleAISuggest}
-                        disabled={isSuggesting}
-                      >
-                        <Sparkles className="h-3 w-3" /> {isSuggesting ? 'Suggesting...' : 'AI Suggest'}
-                      </Button>
-                    </div>
+                    <FormLabel>Listing Title (SEO)</FormLabel>
                     <FormControl>
                       <Input placeholder="Optimized SEO title for search engines" {...field} />
                     </FormControl>
@@ -207,19 +144,7 @@ export default function AddListingPage() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="flex items-center justify-between mb-1">
-                      <FormLabel className="mb-0">Full Business Description</FormLabel>
-                      <Button 
-                        type="button" 
-                        variant="ghost" 
-                        size="sm" 
-                        className="h-7 text-[10px] font-bold text-accent hover:text-accent border border-accent/20 rounded-full gap-1"
-                        onClick={handleAIRefine}
-                        disabled={isRefining}
-                      >
-                        <Sparkles className="h-3 w-3" /> {isRefining ? 'Refining...' : 'AI Refine'}
-                      </Button>
-                    </div>
+                    <FormLabel>Full Business Description</FormLabel>
                     <FormControl>
                       <Textarea placeholder="Describe your services, history, and unique features..." className="min-h-[150px]" {...field} />
                     </FormControl>
