@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "City skyline with modern business buildings",
+      "imageUrl": "https://picsum.photos/seed/venture-hero/1920/1080",
+      "imageHint": "city architecture"
+    },
+    {
+      "id": "business-1",
+      "description": "Cozy modern cafe interior",
+      "imageUrl": "https://picsum.photos/seed/biz1/600/400",
+      "imageHint": "modern cafe"
+    },
+    {
+      "id": "business-2",
+      "description": "Tech office space with computers",
+      "imageUrl": "https://picsum.photos/seed/biz2/600/400",
+      "imageHint": "office space"
+    },
+    {
+      "id": "business-3",
+      "description": "Luxury hotel lobby",
+      "imageUrl": "https://picsum.photos/seed/biz3/600/400",
+      "imageHint": "hotel lobby"
+    },
+    {
+      "id": "business-4",
+      "description": "Gourmet restaurant dining area",
+      "imageUrl": "https://picsum.photos/seed/biz4/600/400",
+      "imageHint": "restaurant dining"
+    },
+    {
+      "id": "blog-1",
+      "description": "Person working on a laptop in a bright room",
+      "imageUrl": "https://picsum.photos/seed/blog1/800/600",
+      "imageHint": "person laptop"
+    },
+    {
+      "id": "category-hotels",
+      "description": "Hotel exterior icon style",
+      "imageUrl": "https://picsum.photos/seed/cat-hotels/400/300",
+      "imageHint": "luxury hotel"
+    },
+    {
+      "id": "category-restaurants",
+      "description": "Restaurant plate icon style",
+      "imageUrl": "https://picsum.photos/seed/cat-rest/400/300",
+      "imageHint": "food plate"
+    }
+  ]
 }
