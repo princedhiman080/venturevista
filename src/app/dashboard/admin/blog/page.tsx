@@ -181,8 +181,7 @@ export default function AdminBlogPage() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      // In a real app, you'd upload this to a server
-      // For this prototype, we'll simulate an upload with a placeholder
+      // Simulation of upload
       setCurrentImageUrl(`https://picsum.photos/seed/${file.name}/1200/800`);
       toast({
         title: "Image Uploaded",
@@ -384,7 +383,7 @@ export default function AdminBlogPage() {
                     />
                     <Button 
                       variant="outline" 
-                      className="shrink-0 border-slate-700 bg-[#1e293b] hover:bg-slate-800"
+                      className="shrink-0 border-slate-700 bg-slate-800 hover:bg-slate-700"
                       onClick={() => fileInputRef.current?.click()}
                       title="Upload Image"
                     >
