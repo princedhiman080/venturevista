@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react';
@@ -9,7 +8,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Listing } from '@/lib/types';
-import { cn } from '@/lib/utils';
 
 interface ListingCardProps {
   listing: Partial<Listing>;
@@ -21,30 +19,38 @@ export function ListingCard({ listing }: ListingCardProps) {
   const ratingCount = 397;
   const isVerified = true;
   const isOpen = true;
+  const listingId = listing.id || '1';
+  const phoneNumber = listing.phone || '+919876543210';
+  const whatsappNumber = listing.whatsapp || phoneNumber.replace(/\s+/g, '').replace('+', '');
 
   return (
     <Card className="overflow-hidden border-none shadow-sm hover:shadow-md transition-all duration-300 bg-white mb-4">
       <CardContent className="p-0">
         <div className="flex flex-col md:flex-row p-4 gap-6">
-          {/* Left: Image Section */}
-          <div className="w-full md:w-64 h-48 relative rounded-xl overflow-hidden shrink-0 border border-slate-100 bg-slate-50">
+          {/* Left: Image Section - Clickable */}
+          <Link 
+            href={`/listings/${listingId}`}
+            className="w-full md:w-64 h-48 relative rounded-xl overflow-hidden shrink-0 border border-slate-100 bg-slate-50 block group"
+          >
             <Image
               src={listing.featuredImage || "https://picsum.photos/seed/biz/600/400"}
               alt={listing.businessName || "Business"}
               fill
-              className="object-cover"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
-          </div>
+          </Link>
 
           {/* Right: Info Section */}
           <div className="flex-1 flex flex-col justify-between">
             <div>
-              {/* Title and Verified Badge */}
+              {/* Title and Verified Badge - Title Clickable */}
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <ThumbsUp className="h-5 w-5 text-slate-700" />
-                <h3 className="text-xl font-bold font-headline text-slate-900 line-clamp-1">
-                  {listing.businessName || listing.title}
-                </h3>
+                <Link href={`/listings/${listingId}`} className="hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold font-headline text-slate-900 line-clamp-1">
+                    {listing.businessName || listing.title}
+                  </h3>
+                </Link>
                 {isVerified && (
                   <div className="flex items-center gap-1 text-[#007bff] text-xs font-bold">
                     <CheckCircle2 className="h-4 w-4 fill-[#007bff] text-white" />
@@ -80,33 +86,43 @@ export function ListingCard({ listing }: ListingCardProps) {
               {/* Category Tags */}
               <div className="flex flex-wrap gap-2 mb-6">
                 <Badge variant="outline" className="text-slate-500 border-slate-200 bg-slate-50/50 font-normal">
-                  {listing.categoryId?.replace('-', ' ') || 'QA Tester'}
+                  {listing.categoryId?.replace('-', ' ') || 'Service Provider'}
                 </Badge>
                 <Badge variant="outline" className="text-slate-500 border-slate-200 bg-slate-50/50 font-normal">
-                  Company Authorised
+                  Verified Vendor
                 </Badge>
                 <Badge variant="outline" className="text-slate-500 border-slate-200 bg-slate-50/50 font-normal">
-                  Premium Listing
+                  Top Listed
                 </Badge>
               </div>
             </div>
 
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3 mt-auto">
-              <Button className="bg-[#007bff] hover:bg-[#0069d9] text-white rounded-lg gap-2 font-bold px-6">
-                <Phone className="h-4 w-4" />
-                Call Now
+              <Button 
+                asChild
+                className="bg-[#007bff] hover:bg-[#0069d9] text-white rounded-lg gap-2 font-bold px-6"
+              >
+                <a href={`tel:${phoneNumber}`}>
+                  <Phone className="h-4 w-4" />
+                  Call Now
+                </a>
               </Button>
-              <Button className="bg-[#25d366] hover:bg-[#21bd5c] text-white rounded-lg gap-2 font-bold px-6">
-                <MessageSquare className="h-4 w-4" />
-                WhatsApp
+              <Button 
+                asChild
+                className="bg-[#25d366] hover:bg-[#21bd5c] text-white rounded-lg gap-2 font-bold px-6"
+              >
+                <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">
+                  <MessageSquare className="h-4 w-4" />
+                  WhatsApp
+                </a>
               </Button>
-              <Link href={`/listings/${listing.id || '1'}`}>
-                <Button className="bg-[#ff4d4d] hover:bg-[#e64545] text-white rounded-lg gap-2 font-bold px-6">
+              <Button asChild className="bg-[#ff4d4d] hover:bg-[#e64545] text-white rounded-lg gap-2 font-bold px-6">
+                <Link href={`/listings/${listingId}`}>
                   <Eye className="h-4 w-4" />
                   View Details
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>

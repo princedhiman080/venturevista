@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -9,15 +8,16 @@ import {
   MapPin, 
   Globe, 
   Clock, 
-  ThumbsUp, 
   CheckCircle2, 
   MessageSquare, 
   Share2, 
   Star,
   ShieldCheck,
-  Calendar
+  Calendar,
+  ArrowLeft
 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface ListingDetailsPageProps {
   params: Promise<{
@@ -33,7 +33,7 @@ export default async function ListingDetailsPage({ params }: ListingDetailsPageP
     id,
     businessName: 'The Modern Bistro',
     title: 'Top rated dining in Chandigarh',
-    description: 'The Modern Bistro offers a unique culinary journey with fresh, locally sourced ingredients. Our chefs specialize in contemporary fusion cuisine that delights the senses and satisfies the soul. From intimate dinners to family celebrations, we provide a warm and inviting atmosphere that makes every visit memorable.',
+    description: 'The Modern Bistro offers a unique culinary journey with fresh, locally sourced ingredients. Our chefs specialize in contemporary fusion cuisine that delights the senses and satisfies the soul. From intimate dinners to family celebrations, we provide a warm and inviting atmosphere that makes every visit memorable. We take pride in our service and aim for 100% customer satisfaction.',
     category: 'Restaurants',
     location: 'Chandigarh, India',
     featuredImage: 'https://picsum.photos/seed/biz1/1200/800',
@@ -45,20 +45,29 @@ export default async function ListingDetailsPage({ params }: ListingDetailsPageP
     isVerified: true,
   };
 
+  const cleanPhone = listing.phone.replace(/\s+/g, '').replace('+', '');
+
   return (
     <>
       <Navbar />
-      <main className="bg-slate-50 min-h-screen">
-        {/* Breadcrumbs / Header Area */}
+      <main className="bg-slate-50 min-h-screen pb-20">
+        {/* Breadcrumbs / Back Button Area */}
         <div className="bg-white border-b py-4">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-muted-foreground uppercase font-bold tracking-widest">
-              <span>Home</span>
+              <Link href="/" className="hover:text-primary transition-colors">Home</Link>
               <span>/</span>
               <span>{listing.category}</span>
               <span>/</span>
               <span className="text-primary">{listing.businessName}</span>
             </div>
+            {/* Back Button */}
+            <Link href="javascript:history.back()">
+              <Button variant="ghost" size="sm" className="gap-2 font-bold text-slate-600">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Results
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -102,13 +111,17 @@ export default async function ListingDetailsPage({ params }: ListingDetailsPageP
                 
                 <div className="p-8">
                   <div className="flex flex-wrap gap-4 mb-8">
-                    <Button className="bg-[#007bff] hover:bg-[#0069d9] text-white rounded-xl gap-2 font-bold px-8 h-12">
-                      <Phone className="h-5 w-5" />
-                      Call Now
+                    <Button asChild className="bg-[#007bff] hover:bg-[#0069d9] text-white rounded-xl gap-2 font-bold px-8 h-12">
+                      <a href={`tel:${listing.phone}`}>
+                        <Phone className="h-5 w-5" />
+                        Call Now
+                      </a>
                     </Button>
-                    <Button className="bg-[#25d366] hover:bg-[#21bd5c] text-white rounded-xl gap-2 font-bold px-8 h-12">
-                      <MessageSquare className="h-5 w-5" />
-                      WhatsApp
+                    <Button asChild className="bg-[#25d366] hover:bg-[#21bd5c] text-white rounded-xl gap-2 font-bold px-8 h-12">
+                      <a href={`https://wa.me/${cleanPhone}`} target="_blank" rel="noopener noreferrer">
+                        <MessageSquare className="h-5 w-5" />
+                        WhatsApp
+                      </a>
                     </Button>
                     <Button variant="outline" className="rounded-xl gap-2 font-bold px-6 h-12 border-slate-200">
                       <Share2 className="h-5 w-5" />
@@ -171,7 +184,7 @@ export default async function ListingDetailsPage({ params }: ListingDetailsPageP
                   <ShieldCheck className="h-24 w-24" />
                 </div>
                 <div className="relative z-10">
-                  <h3 className="text-xl font-bold mb-4">Trust Verified</h3>
+                  <h3 className="text-xl font-bold mb-4 text-accent">Trust Verified</h3>
                   <p className="text-primary-foreground/80 text-sm mb-6 leading-relaxed">
                     This business has been verified by the VentureVista team for authenticity and service quality.
                   </p>
