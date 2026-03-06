@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Globe, FileText, Search, Save } from 'lucide-react';
@@ -128,7 +128,7 @@ export default function AdminSEOContentPage() {
                     placeholder="Enter the descriptive content that appears below the search results..." 
                     className="bg-[#0f172a] border-slate-700 text-white min-h-[300px] rounded-xl font-mono text-xs"
                   />
-                  <FormDescription className="text-slate-500">You can use basic HTML tags like &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, etc.</FormDescription>
+                  <p className="text-[10px] text-slate-500 mt-2">You can use basic HTML tags like &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, etc.</p>
                 </div>
               </CardContent>
             </Card>
@@ -144,5 +144,3 @@ export default function AdminSEOContentPage() {
     </div>
   );
 }
-
-import { FormDescription } from '@/components/ui/form';
