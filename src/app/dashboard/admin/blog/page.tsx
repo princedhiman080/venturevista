@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -15,28 +15,37 @@ import {
   Search, 
   X,
   Save,
-  Image as ImageIcon
+  Image as ImageIcon,
+  ArrowLeft,
+  Bold,
+  Italic,
+  List as ListIcon,
+  Link as LinkIcon,
+  Heading1,
+  Heading2,
+  Type,
+  PlusCircle,
+  MinusCircle
 } from 'lucide-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from "@/components/ui/dialog";
 import { useToast } from '@/hooks/use-toast';
+
+interface FAQ {
+  question: string;
+  answer: string;
+}
 
 interface Post {
   id: string;
   title: string;
   excerpt: string;
+  content: string;
   category: string;
+  keywords: string;
   date: string;
   author: string;
   image: string;
   status: 'LIVE' | 'DRAFT';
+  faqs: FAQ[];
 }
 
 const initialPosts: Post[] = [
@@ -44,42 +53,61 @@ const initialPosts: Post[] = [
     id: '1',
     title: 'How to scale your small business in 2024',
     excerpt: 'Discover the latest trends and techniques to grow your audience and increase revenue in the modern marketplace.',
+    content: 'Scaling a business is a monumental task that requires careful planning...',
     category: 'BUSINESS',
+    keywords: 'business, scale, growth, 2024',
     date: 'Oct 21, 2024',
     author: 'Hardeep',
     image: 'https://picsum.photos/seed/blog-admin1/600/400',
-    status: 'LIVE'
+    status: 'LIVE',
+    faqs: [
+      { question: 'What is scaling?', answer: 'Scaling is increasing revenue without increasing costs at the same rate.' }
+    ]
   },
   {
     id: '2',
     title: 'Digital Marketing Strategies for Success',
     excerpt: 'Learn why digital presence is more important than ever for local and global businesses alike.',
+    content: 'In the digital age, your presence is your storefront...',
     category: 'MARKETING',
+    keywords: 'marketing, digital, strategies',
     date: 'Oct 22, 2024',
     author: 'Hardeep',
     image: 'https://picsum.photos/seed/blog-admin2/600/400',
-    status: 'LIVE'
+    status: 'LIVE',
+    faqs: []
   }
 ];
 
 export default function AdminBlogPage() {
   const { toast } = useToast();
   const [posts, setPosts] = useState<Post[]>(initialPosts);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [view, setView] = useState<'LIST' | 'EDITOR'>('LIST');
   const [editingPost, setEditingPost] = useState<Post | null>(null);
 
   // Form State
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<Omit<Post, 'id' | 'date' | 'author' | 'image'>>({
     title: '',
     excerpt: '',
+    content: '',
     category: 'BUSINESS',
-    status: 'LIVE' as 'LIVE' | 'DRAFT'
+    keywords: '',
+    status: 'LIVE',
+    faqs: [{ question: '', answer: '' }]
   });
 
   const handleOpenCreate = () => {
     setEditingPost(null);
-    setFormData({ title: '', excerpt: '', category: 'BUSINESS', status: 'LIVE' });
-    setIsDialogOpen(true);
+    setFormData({ 
+      title: '', 
+      excerpt: '', 
+      content: '', 
+      category: 'BUSINESS', 
+      keywords: '', 
+      status: 'LIVE',
+      faqs: [{ question: '', answer: '' }]
+    });
+    setView('EDITOR');
   };
 
   const handleOpenEdit = (post: Post) => {
@@ -87,10 +115,13 @@ export default function AdminBlogPage() {
     setFormData({ 
       title: post.title, 
       excerpt: post.excerpt, 
+      content: post.content,
       category: post.category, 
-      status: post.status 
+      keywords: post.keywords,
+      status: post.status,
+      faqs: post.faqs.length > 0 ? post.faqs : [{ question: '', answer: '' }]
     });
-    setIsDialogOpen(true);
+    setView('EDITOR');
   };
 
   const handleDelete = (id: string) => {
@@ -121,8 +152,228 @@ export default function AdminBlogPage() {
       setPosts([newPost, ...posts]);
       toast({ title: "Post Created", description: "Your new article is now live." });
     }
-    setIsDialogOpen(false);
+    setView('LIST');
   };
+
+  const addFaq = () => {
+    setFormData({ ...formData, faqs: [...formData.faqs, { question: '', answer: '' }] });
+  };
+
+  const removeFaq = (index: number) => {
+    const newFaqs = [...formData.faqs];
+    newFaqs.splice(index, 1);
+    setFormData({ ...formData, faqs: newFaqs });
+  };
+
+  const handleFaqChange = (index: number, field: keyof FAQ, value: string) => {
+    const newFaqs = [...formData.faqs];
+    newFaqs[index][field] = value;
+    setFormData({ ...formData, faqs: newFaqs });
+  };
+
+  if (view === 'EDITOR') {
+    return (
+      <div className="bg-[#0f172a] min-h-screen text-slate-200 p-8 rounded-3xl">
+        <div className="mb-8 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="ghost" 
+              onClick={() => setView('LIST')}
+              className="text-slate-400 hover:text-white"
+            >
+              <ArrowLeft className="h-5 w-5 mr-2" /> Back
+            </Button>
+            <h1 className="text-3xl font-bold text-white">
+              {editingPost ? 'Edit Blog Post' : 'Create New Post'}
+            </h1>
+          </div>
+          <div className="flex gap-3">
+            <Button 
+              variant="ghost" 
+              onClick={() => setView('LIST')}
+              className="text-slate-400"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleSave}
+              className="bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold h-12 rounded-xl px-8 gap-2"
+            >
+              <Save className="h-4 w-4" /> 
+              {editingPost ? 'Update Post' : 'Publish Post'}
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Content Area */}
+          <div className="lg:col-span-2 space-y-6">
+            <Card className="bg-[#1e293b] border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <CardHeader className="border-b border-slate-800 bg-slate-800/20">
+                <CardTitle className="text-lg flex items-center gap-2 text-white">
+                  <Type className="h-5 w-5 text-[#6366f1]" /> Core Content
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-8 space-y-6">
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Article Title</label>
+                  <Input 
+                    value={formData.title}
+                    onChange={(e) => setFormData({...formData, title: e.target.value})}
+                    placeholder="Enter a compelling title..." 
+                    className="bg-[#0f172a] border-slate-700 h-14 rounded-xl text-lg font-bold"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Content Editor</label>
+                  <div className="border border-slate-700 rounded-xl overflow-hidden bg-[#0f172a]">
+                    <div className="flex items-center gap-1 p-2 border-b border-slate-700 bg-slate-800/50">
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-white"><Heading1 className="h-4 w-4" /></Button>
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-white"><Heading2 className="h-4 w-4" /></Button>
+                      <div className="w-px h-4 bg-slate-700 mx-1" />
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-white font-bold"><Bold className="h-4 w-4" /></Button>
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-white italic"><Italic className="h-4 w-4" /></Button>
+                      <div className="w-px h-4 bg-slate-700 mx-1" />
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-white"><ListIcon className="h-4 w-4" /></Button>
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-white"><LinkIcon className="h-4 w-4" /></Button>
+                    </div>
+                    <Textarea 
+                      value={formData.content}
+                      onChange={(e) => setFormData({...formData, content: e.target.value})}
+                      placeholder="Start writing your masterpiece..." 
+                      className="border-none min-h-[400px] resize-none focus-visible:ring-0 p-6 text-lg leading-relaxed"
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-[#1e293b] border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <CardHeader className="border-b border-slate-800 bg-slate-800/20">
+                <CardTitle className="text-lg flex items-center gap-2 text-white">
+                  <PlusCircle className="h-5 w-5 text-[#6366f1]" /> Frequently Asked Questions
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-8 space-y-6">
+                {formData.faqs.map((faq, index) => (
+                  <div key={index} className="p-6 bg-[#0f172a] rounded-2xl border border-slate-700 space-y-4 relative group">
+                    <Button 
+                      onClick={() => removeFaq(index)}
+                      variant="ghost" 
+                      size="sm" 
+                      className="absolute top-4 right-4 text-rose-500 hover:bg-rose-500/10"
+                    >
+                      <MinusCircle className="h-4 w-4" />
+                    </Button>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold text-slate-500 uppercase">Question {index + 1}</label>
+                      <Input 
+                        value={faq.question}
+                        onChange={(e) => handleFaqChange(index, 'question', e.target.value)}
+                        placeholder="e.g. Is this service free?" 
+                        className="bg-[#1e293b] border-slate-700"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold text-slate-500 uppercase">Answer</label>
+                      <Textarea 
+                        value={faq.answer}
+                        onChange={(e) => handleFaqChange(index, 'answer', e.target.value)}
+                        placeholder="Provide the answer here..." 
+                        className="bg-[#1e293b] border-slate-700 min-h-[80px]"
+                      />
+                    </div>
+                  </div>
+                ))}
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  onClick={addFaq}
+                  className="w-full border-dashed border-slate-700 h-14 hover:bg-slate-800 rounded-xl text-slate-400"
+                >
+                  <Plus className="h-4 w-4 mr-2" /> Add FAQ Item
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Sidebar Area */}
+          <div className="space-y-6">
+            <Card className="bg-[#1e293b] border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <CardHeader className="border-b border-slate-800 bg-slate-800/20">
+                <CardTitle className="text-lg text-white">Publishing Settings</CardTitle>
+              </CardHeader>
+              <CardContent className="p-8 space-y-6">
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Category</label>
+                  <select 
+                    value={formData.category}
+                    onChange={(e) => setFormData({...formData, category: e.target.value})}
+                    className="w-full bg-[#0f172a] border-slate-700 h-12 rounded-xl px-3 outline-none focus:ring-2 focus:ring-[#6366f1]"
+                  >
+                    <option value="BUSINESS">BUSINESS</option>
+                    <option value="MARKETING">MARKETING</option>
+                    <option value="STRATEGY">STRATEGY</option>
+                    <option value="SEO">SEO</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Status</label>
+                  <select 
+                    value={formData.status}
+                    onChange={(e) => setFormData({...formData, status: e.target.value as any})}
+                    className="w-full bg-[#0f172a] border-slate-700 h-12 rounded-xl px-3 outline-none focus:ring-2 focus:ring-[#6366f1]"
+                  >
+                    <option value="LIVE">LIVE (Public)</option>
+                    <option value="DRAFT">DRAFT (Private)</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Keywords (SEO)</label>
+                  <Input 
+                    value={formData.keywords}
+                    onChange={(e) => setFormData({...formData, keywords: e.target.value})}
+                    placeholder="tag1, tag2, tag3" 
+                    className="bg-[#0f172a] border-slate-700"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-[#1e293b] border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <CardHeader className="border-b border-slate-800 bg-slate-800/20">
+                <CardTitle className="text-lg text-white">Media & Summary</CardTitle>
+              </CardHeader>
+              <CardContent className="p-8 space-y-6">
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Featured Image URL</label>
+                  <div className="flex gap-2">
+                    <Input 
+                      placeholder="https://images.unsplash..." 
+                      className="bg-[#0f172a] border-slate-700 flex-1"
+                      disabled
+                      value={editingPost?.image || "Automatic Placeholder"}
+                    />
+                    <Button variant="outline" className="shrink-0 border-slate-700"><ImageIcon className="h-4 w-4" /></Button>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-400">Summary / Excerpt</label>
+                  <Textarea 
+                    value={formData.excerpt}
+                    onChange={(e) => setFormData({...formData, excerpt: e.target.value})}
+                    placeholder="Short meta description..." 
+                    className="bg-[#0f172a] border-slate-700 min-h-[120px]"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#0f172a] min-h-screen text-slate-200 p-8 rounded-3xl">
@@ -132,74 +383,18 @@ export default function AdminBlogPage() {
           <p className="text-slate-400">Create and manage articles for the VentureVista blog</p>
         </div>
         
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button 
-              onClick={handleOpenCreate}
-              className="bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold h-12 rounded-xl px-6 gap-2"
-            >
-              <Plus className="h-4 w-4" /> Create New Post
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="bg-[#1e293b] border-slate-800 text-white max-w-2xl">
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-bold">{editingPost ? 'Edit Blog Post' : 'Create New Post'}</DialogTitle>
-              <DialogDescription className="text-slate-400">
-                Fill in the details below to publish your article.
-              </DialogDescription>
-            </DialogHeader>
-            <form onSubmit={handleSave} className="space-y-6 py-4">
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-400">Article Title</label>
-                <Input 
-                  value={formData.title}
-                  onChange={(e) => setFormData({...formData, title: e.target.value})}
-                  placeholder="e.g. 10 Tips for Business Growth" 
-                  className="bg-[#0f172a] border-slate-700 h-12 rounded-xl"
-                  required
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-400">Category</label>
-                  <Input 
-                    value={formData.category}
-                    onChange={(e) => setFormData({...formData, category: e.target.value.toUpperCase()})}
-                    placeholder="BUSINESS, MARKETING, etc." 
-                    className="bg-[#0f172a] border-slate-700 h-12 rounded-xl"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-400">Status</label>
-                  <select 
-                    value={formData.status}
-                    onChange={(e) => setFormData({...formData, status: e.target.value as any})}
-                    className="w-full bg-[#0f172a] border-slate-700 h-12 rounded-xl px-3 outline-none focus:ring-2 focus:ring-[#6366f1]"
-                  >
-                    <option value="LIVE">LIVE</option>
-                    <option value="DRAFT">DRAFT</option>
-                  </select>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-400">Summary / Excerpt</label>
-                <Textarea 
-                  value={formData.excerpt}
-                  onChange={(e) => setFormData({...formData, excerpt: e.target.value})}
-                  placeholder="A short summary of the post..." 
-                  className="bg-[#0f172a] border-slate-700 min-h-[100px] rounded-xl"
-                  required
-                />
-              </div>
-              <DialogFooter>
-                <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-slate-400 hover:text-white">Cancel</Button>
-                <Button type="submit" className="bg-[#6366f1] hover:bg-[#4f46e5] px-8 rounded-xl font-bold">
-                  {editingPost ? 'Save Changes' : 'Publish Post'}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
+        <div className="flex items-center gap-4">
+          <div className="relative hidden md:block w-64">
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+            <Input placeholder="Search articles..." className="bg-[#1e293b] border-slate-700 pl-10 h-11 rounded-xl" />
+          </div>
+          <Button 
+            onClick={handleOpenCreate}
+            className="bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold h-12 rounded-xl px-6 gap-2"
+          >
+            <Plus className="h-4 w-4" /> Create New Post
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6">
