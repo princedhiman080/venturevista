@@ -107,7 +107,12 @@ export default function AdminSettingsPage() {
                     className="bg-[#0f172a] border-slate-700 text-white flex-1" 
                   />
                   <input type="file" ref={fileInputs.logo} className="hidden" accept="image/*" onChange={handleFileUpload('logoUrl')} />
-                  <Button type="button" variant="outline" className="border-slate-700 bg-slate-800 hover:bg-slate-700" onClick={() => fileInputs.logo.current?.click()}>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    className="shrink-0 border-slate-500 bg-slate-700 hover:bg-slate-600 text-white shadow-sm"
+                    onClick={() => fileInputs.logo.current?.click()}
+                  >
                     <Upload className="h-4 w-4" />
                   </Button>
                 </div>
@@ -122,7 +127,12 @@ export default function AdminSettingsPage() {
                     className="bg-[#0f172a] border-slate-700 text-white flex-1" 
                   />
                   <input type="file" ref={fileInputs.favicon} className="hidden" accept="image/*" onChange={handleFileUpload('faviconUrl')} />
-                  <Button type="button" variant="outline" className="border-slate-700 bg-slate-800 hover:bg-slate-700" onClick={() => fileInputs.favicon.current?.click()}>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    className="shrink-0 border-slate-500 bg-slate-700 hover:bg-slate-600 text-white shadow-sm"
+                    onClick={() => fileInputs.favicon.current?.click()}
+                  >
                     <Upload className="h-4 w-4" />
                   </Button>
                 </div>
@@ -222,7 +232,12 @@ export default function AdminSettingsPage() {
                         className="bg-[#0f172a] border-slate-700 text-white flex-1" 
                       />
                       <input type="file" ref={fileInputs.ogImage} className="hidden" accept="image/*" onChange={handleFileUpload('ogImage')} />
-                      <Button type="button" variant="outline" className="border-slate-700 bg-slate-800 hover:bg-slate-700" onClick={() => fileInputs.ogImage.current?.click()}>
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        className="shrink-0 border-slate-500 bg-slate-700 hover:bg-slate-600 text-white shadow-sm"
+                        onClick={() => fileInputs.ogImage.current?.click()}
+                      >
                         <Upload className="h-4 w-4" />
                       </Button>
                     </div>

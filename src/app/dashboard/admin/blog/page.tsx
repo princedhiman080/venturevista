@@ -383,7 +383,7 @@ export default function AdminBlogPage() {
                     />
                     <Button 
                       variant="outline" 
-                      className="shrink-0 border-slate-700 bg-slate-800 hover:bg-slate-700"
+                      className="shrink-0 border-slate-500 bg-slate-700 hover:bg-slate-600 text-white shadow-sm"
                       onClick={() => fileInputRef.current?.click()}
                       title="Upload Image"
                     >
