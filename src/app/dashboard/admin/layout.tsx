@@ -12,7 +12,8 @@ import {
   Globe,
   Bell,
   Search,
-  Layout
+  Layout,
+  PanelBottom
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -25,6 +26,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Categories', icon: Tag, href: '/dashboard/admin/categories' },
     { label: 'Locations', icon: MapPin, href: '/dashboard/admin/locations' },
     { label: 'SEO & Content', icon: Layout, href: '/dashboard/admin/seo-content' },
+    { label: 'Footer Settings', icon: PanelBottom, href: '/dashboard/admin/footer' },
     { label: 'User Directory', icon: Users, href: '/dashboard/admin/users' },
     { label: 'News & Blog', icon: FileText, href: '/dashboard/admin/blog' },
     { label: 'System Settings', icon: Settings, href: '/dashboard/admin/settings' },
