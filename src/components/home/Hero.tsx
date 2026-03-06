@@ -101,22 +101,13 @@ export function Hero() {
 
           <Button 
             onClick={handleSearch}
-            className="h-12 px-10 text-lg font-semibold bg-accent hover:bg-accent/90 transition-all rounded-xl gap-2"
+            className="h-12 px-10 text-lg font-semibold bg-accent hover:bg-accent/90 transition-all rounded-xl gap-2 text-primary"
           >
             <Search className="h-5 w-5" />
             Search Now
           </Button>
         </div>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm font-medium">
-          <span className="text-white/80">Trending:</span>
-          <Link href="/restaurants/new-york" className="hover:text-accent underline transition-colors">Restaurants in NY</Link>
-          <Link href="/hotels/london" className="hover:text-accent underline transition-colors">Hotels in London</Link>
-          <Link href="/dentists/tokyo" className="hover:text-accent underline transition-colors">Dentists in Tokyo</Link>
-        </div>
       </div>
     </div>
   );
 }
-
-import Link from 'next/link';
