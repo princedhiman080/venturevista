@@ -165,9 +165,9 @@ export default async function SearchResultsPage({ params }: SearchPageProps) {
           </aside>
         </div>
 
-        {/* Content Section Below Listings */}
+        {/* Content Section Below Listings - Updated to be full width within the container */}
         <section className="mt-20 border-t pt-16">
-          <div className="max-w-4xl">
+          <div className="w-full">
             <h2 className="text-3xl font-extrabold font-headline mb-8 text-slate-900">
               Everything you need to know about {category.replace('-', ' ')} in {location.replace('-', ' ')}
             </h2>
