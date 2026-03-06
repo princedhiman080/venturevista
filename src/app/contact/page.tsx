@@ -12,9 +12,6 @@ import {
   Mail, 
   Phone, 
   MapPin, 
-  MessageSquare, 
-  Clock, 
-  Globe,
   Send
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';

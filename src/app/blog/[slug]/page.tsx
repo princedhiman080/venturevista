@@ -1,3 +1,4 @@
+
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
@@ -5,12 +6,10 @@ import {
   Calendar, 
   User, 
   Clock, 
-  ArrowLeft, 
   Share2, 
   Facebook, 
   Twitter, 
   Linkedin,
-  MessageCircle,
   List
 } from 'lucide-react';
 import {
@@ -51,7 +50,6 @@ const blogPosts = {
     date: 'March 02, 2024',
     image: 'https://picsum.photos/seed/blog1/1200/600',
     readTime: '15 min read',
-    tags: ['Headless CMS', 'Ecommerce', 'Development', 'Next.js', 'Shopify'],
     toc: [
       { id: 'automation', label: '1. Leverage Automation' },
       { id: 'retention', label: '2. Customer Retention' },
@@ -115,7 +113,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <div className="sticky top-24 space-y-8">
                 {/* Table of Contents */}
                 <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                  <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2 text-sm">
                     <List className="h-4 w-4" /> Table of Contents
                   </h3>
                   <nav className="space-y-3">
@@ -129,16 +127,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       </a>
                     ))}
                   </nav>
-                </div>
-
-                {/* Social Share */}
-                <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                  <h3 className="font-bold text-slate-900 mb-4 text-sm uppercase tracking-widest">Share Article</h3>
-                  <div className="flex gap-3">
-                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Facebook className="h-5 w-5" /></Button>
-                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Twitter className="h-5 w-5" /></Button>
-                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Linkedin className="h-5 w-5" /></Button>
-                  </div>
                 </div>
               </div>
             </aside>
@@ -160,8 +148,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
+              {/* Share and Tags */}
+              <div className="border-y py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="flex items-center gap-4">
+                  <h4 className="font-bold text-slate-900 text-sm uppercase tracking-widest">Share:</h4>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200"><Facebook className="h-4 w-4" /></Button>
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200"><Twitter className="h-4 w-4" /></Button>
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200"><Linkedin className="h-4 w-4" /></Button>
+                  </div>
+                </div>
+              </div>
+
               {/* FAQs Section */}
-              <div id="faqs" className="pt-12 border-t">
+              <div id="faqs" className="pt-20">
                 <h2 className="text-3xl font-extrabold font-headline mb-8 text-slate-900">Frequently Asked Questions</h2>
                 <Accordion type="single" collapsible className="w-full">
                   {post.faqs.map((faq, index) => (

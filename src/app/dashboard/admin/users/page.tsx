@@ -1,9 +1,10 @@
+
 'use client';
 
 import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Search, MoreHorizontal, Shield, User as UserIcon, Plus, Trash2, X } from 'lucide-react';
+import { Search, MoreHorizontal, Shield, User as UserIcon, Plus, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';

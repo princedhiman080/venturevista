@@ -1,17 +1,15 @@
+
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { 
-  Settings as SettingsIcon, 
   Save, 
   Shield, 
   ImageIcon, 
-  Globe, 
-  Search, 
   Code,
   Layout,
   Share2,
@@ -39,7 +37,7 @@ export default function AdminSettingsPage() {
     ogTitle: 'VentureVista - Global Business Directory',
     ogDescription: 'The premier destination for business listings worldwide.',
     ogImage: 'https://picsum.photos/seed/venture-og/1200/630',
-    headScripts: '<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':\nnew Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\n\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,\'script\',\'dataLayer\',\'GTM-XXXXXXX\');</script>\n<!-- End Google Tag Manager -->'
+    headScripts: '<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':\nnew Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\n\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,\'script\',\'dataLayer\',\'GTM-XXXXXXX\');</script>'
   });
 
   const handleSave = (e: React.FormEvent) => {
@@ -137,15 +135,6 @@ export default function AdminSettingsPage() {
                   </Button>
                 </div>
               </div>
-
-              <div className="space-y-2 pt-2">
-                <label className="text-sm font-bold text-slate-400">Tagline / Header Text</label>
-                <Textarea 
-                  value={formData.siteTagline}
-                  onChange={(e) => setFormData({...formData, siteTagline: e.target.value})}
-                  className="bg-[#0f172a] border-slate-700 text-white min-h-[80px]" 
-                />
-              </div>
             </CardContent>
           </Card>
 
@@ -162,13 +151,6 @@ export default function AdminSettingsPage() {
                   <p className="text-xs text-slate-500">Only admins can access front-end</p>
                 </div>
                 <Switch />
-              </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-white">User Registrations</p>
-                  <p className="text-xs text-slate-500">Allow new public accounts</p>
-                </div>
-                <Switch defaultChecked />
               </div>
               <div className="flex items-center justify-between pt-4 border-t border-slate-800">
                 <div className="flex items-center gap-3">
@@ -242,14 +224,6 @@ export default function AdminSettingsPage() {
                       </Button>
                     </div>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-400">OG Description</label>
-                    <Input 
-                      value={formData.ogDescription}
-                      onChange={(e) => setFormData({...formData, ogDescription: e.target.value})}
-                      className="bg-[#0f172a] border-slate-700 text-white" 
-                    />
-                  </div>
                 </div>
               </div>
             </CardContent>
@@ -262,17 +236,12 @@ export default function AdminSettingsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-8">
-              <div className="space-y-4">
-                <p className="text-xs text-slate-400 italic">
-                  Paste scripts here to inject them directly into the <code>&lt;head&gt;</code> of all public pages. Useful for GTM, Google Search Console, Analytics, and Schema LD+JSON.
-                </p>
-                <Textarea 
-                  value={formData.headScripts}
-                  onChange={(e) => setFormData({...formData, headScripts: e.target.value})}
-                  className="bg-[#0f172a] border-slate-700 text-emerald-400 font-mono text-xs min-h-[250px] leading-relaxed" 
-                  placeholder="<!-- Paste tracking scripts here -->"
-                />
-              </div>
+              <Textarea 
+                value={formData.headScripts}
+                onChange={(e) => setFormData({...formData, headScripts: e.target.value})}
+                className="bg-[#0f172a] border-slate-700 text-emerald-400 font-mono text-xs min-h-[250px] leading-relaxed" 
+                placeholder="<!-- Paste tracking scripts here -->"
+              />
             </CardContent>
           </Card>
         </div>
