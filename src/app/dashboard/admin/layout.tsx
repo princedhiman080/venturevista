@@ -11,9 +11,9 @@ import {
   Tag, 
   LogOut,
   Globe,
-  Plus,
   Bell,
-  Search
+  Search,
+  Layout
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -25,6 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Business Listings', icon: ListOrdered, href: '/dashboard/admin/listings' },
     { label: 'Categories', icon: Tag, href: '/dashboard/admin/categories' },
     { label: 'Locations', icon: MapPin, href: '/dashboard/admin/locations' },
+    { label: 'SEO & Content', icon: Layout, href: '/dashboard/admin/seo-content' },
     { label: 'User Directory', icon: Users, href: '/dashboard/admin/users' },
     { label: 'News & Blog', icon: FileText, href: '/dashboard/admin/blog' },
     { label: 'System Settings', icon: Settings, href: '/dashboard/admin/settings' },
@@ -101,7 +102,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
           </div>
         </header>
-        <div className="p-10">
+        <div className="p-10 bg-slate-100/50 flex-1">
           {children}
         </div>
       </main>
