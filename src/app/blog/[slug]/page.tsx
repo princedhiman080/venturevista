@@ -75,8 +75,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <main className="bg-white pb-20">
         {/* Header Section */}
         <div className="bg-slate-50 border-b py-12 md:py-20">
-          <div className="container mx-auto px-4 max-w-6xl">
-            <nav className="flex items-center text-sm font-bold text-muted-foreground mb-6 gap-2">
+          <div className="container mx-auto px-4 max-w-4xl text-center">
+            <nav className="flex items-center justify-center text-sm font-bold text-muted-foreground mb-6 gap-2">
               <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
               <span>/</span>
               <span className="text-primary truncate">{post.title}</span>
@@ -84,12 +84,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold font-headline mb-8 text-slate-900 leading-tight">
               {post.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-6 text-sm font-bold text-slate-500">
+            <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-bold text-slate-500">
               <div className="flex items-center gap-2">
                 <div className="h-10 w-10 rounded-full bg-slate-200 overflow-hidden relative">
                    <Image src="https://picsum.photos/seed/author/100/100" alt={post.author} fill className="object-cover" />
                 </div>
-                <div>
+                <div className="text-left">
                   <div className="text-slate-900">{post.author}</div>
                   <div className="text-xs text-slate-400">{post.date} | {post.readTime}</div>
                 </div>
@@ -105,33 +105,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
 
-        <div className="container mx-auto px-4 py-12 max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-12">
-            {/* Left Sidebar: TOC & Share */}
-            <aside className="w-full lg:w-64 space-y-8 hidden lg:block">
-              <div className="bg-slate-50 p-6 rounded-2xl border sticky top-24">
-                <h3 className="font-bold text-sm mb-4 uppercase tracking-widest text-slate-900">Table of Contents</h3>
-                <nav className="flex flex-col gap-3 text-sm font-medium text-slate-500">
-                  <a href="#automation" className="hover:text-primary transition-colors">Understanding Automation</a>
-                  <a href="#retention" className="hover:text-primary transition-colors">Customer Retention</a>
-                  <a href="#digital" className="hover:text-primary transition-colors">Digital Footprint</a>
-                  <a href="#culture" className="hover:text-primary transition-colors">Team Culture</a>
-                  <a href="#faqs" className="hover:text-primary transition-colors">FAQs</a>
-                </nav>
-
-                <div className="mt-10 pt-8 border-t">
-                  <h3 className="font-bold text-xs mb-4 uppercase tracking-widest text-slate-900">Share On:</h3>
-                  <div className="flex gap-3">
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border-slate-200"><Facebook className="h-4 w-4" /></Button>
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border-slate-200"><Twitter className="h-4 w-4" /></Button>
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border-slate-200"><Linkedin className="h-4 w-4" /></Button>
-                  </div>
-                </div>
-              </div>
-            </aside>
-
+        <div className="container mx-auto px-4 py-12 max-w-4xl">
+          <div className="flex flex-col items-center">
             {/* Main Content Area */}
-            <div className="flex-1 max-w-3xl">
+            <div className="w-full max-w-3xl">
               <div className="relative h-[300px] md:h-[450px] w-full rounded-3xl overflow-hidden mb-12 shadow-sm border">
                 <Image
                   src={post.image}
@@ -164,16 +141,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </Accordion>
               </div>
 
-              {/* Author Bio */}
-              <div className="mt-20 p-10 bg-slate-900 rounded-[2.5rem] text-white flex flex-col md:flex-row items-center gap-8">
-                <div className="h-24 w-24 rounded-full bg-accent flex-shrink-0 flex items-center justify-center text-primary text-3xl font-bold border-4 border-white/10">
-                  {post.author[0]}
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold mb-2">Written by {post.author}</h4>
-                  <p className="text-slate-400 leading-relaxed font-medium">
-                    Industry veteran with over 15 years of experience in business growth and digital transformation. Helping entrepreneurs build sustainable and scalable systems.
-                  </p>
+              {/* Share Section (Moved below content since sidebar is gone) */}
+              <div className="mt-12 pt-8 border-t flex items-center justify-between">
+                <div className="text-sm font-bold text-slate-900 uppercase tracking-widest">Share this post</div>
+                <div className="flex gap-3">
+                  <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Facebook className="h-5 w-5" /></Button>
+                  <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Twitter className="h-5 w-5" /></Button>
+                  <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Linkedin className="h-5 w-5" /></Button>
                 </div>
               </div>
             </div>
