@@ -103,7 +103,7 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 pb-20">
               <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
                 <CardContent className="p-10 md:p-16">
                   <h2 className="text-3xl font-extrabold font-headline mb-4 text-slate-900">Send us a Message</h2>
@@ -140,21 +140,6 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-
-        {/* Map Section Placeholder */}
-        <section className="pb-20">
-          <div className="container mx-auto px-4">
-            <div className="h-[400px] bg-slate-200 rounded-[3rem] relative overflow-hidden group border-4 border-white shadow-xl">
-               <div className="absolute inset-0 bg-[url('https://picsum.photos/seed/map/1200/800')] bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-700" />
-               <div className="absolute inset-0 bg-primary/20" />
-               <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="bg-white p-6 rounded-3xl shadow-2xl animate-bounce">
-                    <MapPin className="h-8 w-8 text-primary" />
-                  </div>
-               </div>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

@@ -11,7 +11,8 @@ import {
   Facebook, 
   Twitter, 
   Linkedin,
-  MessageCircle
+  MessageCircle,
+  List
 } from 'lucide-react';
 import {
   Accordion,
@@ -52,6 +53,13 @@ const blogPosts = {
     image: 'https://picsum.photos/seed/blog1/1200/600',
     readTime: '15 min read',
     tags: ['Headless CMS', 'Ecommerce', 'Development', 'Next.js', 'Shopify'],
+    toc: [
+      { id: 'automation', label: '1. Leverage Automation' },
+      { id: 'retention', label: '2. Customer Retention' },
+      { id: 'digital', label: '3. Digital Footprint' },
+      { id: 'culture', label: '4. Team Culture' },
+      { id: 'faqs', label: 'Frequently Asked Questions' },
+    ],
     faqs: [
       {
         question: "What is the most important factor in scaling?",
@@ -75,8 +83,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <main className="bg-white pb-20">
         {/* Header Section */}
         <div className="bg-slate-50 border-b py-12 md:py-20">
-          <div className="container mx-auto px-4 max-w-4xl text-center">
-            <nav className="flex items-center justify-center text-sm font-bold text-muted-foreground mb-6 gap-2">
+          <div className="container mx-auto px-4 max-w-6xl">
+            <nav className="flex items-center text-sm font-bold text-muted-foreground mb-6 gap-2">
               <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
               <span>/</span>
               <span className="text-primary truncate">{post.title}</span>
@@ -84,20 +92,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold font-headline mb-8 text-slate-900 leading-tight">
               {post.title}
             </h1>
-            <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-bold text-slate-500">
+            <div className="flex flex-wrap items-center gap-6 text-sm font-bold text-slate-500">
               <div className="flex items-center gap-2">
-                <div className="h-10 w-10 rounded-full bg-slate-200 overflow-hidden relative">
-                   <Image src="https://picsum.photos/seed/author/100/100" alt={post.author} fill className="object-cover" />
-                </div>
-                <div className="text-left">
-                  <div className="text-slate-900">{post.author}</div>
-                  <div className="text-xs text-slate-400">{post.date} | {post.readTime}</div>
-                </div>
+                <Calendar className="h-4 w-4" />
+                <span>{post.date}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4" />
+                <span>{post.readTime}</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {post.tags.map(tag => (
-                  <span key={tag} className="text-[10px] uppercase tracking-wider text-primary hover:underline cursor-pointer">
-                    {tag}
+                {post.tags.slice(0, 3).map(tag => (
+                  <span key={tag} className="text-[10px] uppercase tracking-wider text-primary">
+                    #{tag}
                   </span>
                 ))}
               </div>
@@ -105,11 +112,44 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
 
-        <div className="container mx-auto px-4 py-12 max-w-4xl">
-          <div className="flex flex-col items-center">
-            {/* Main Content Area */}
-            <div className="w-full max-w-3xl">
-              <div className="relative h-[300px] md:h-[450px] w-full rounded-3xl overflow-hidden mb-12 shadow-sm border">
+        <div className="container mx-auto px-4 py-12 max-w-6xl">
+          <div className="flex flex-col lg:flex-row gap-12">
+            {/* Sidebar (Left) */}
+            <aside className="w-full lg:w-64 shrink-0 order-2 lg:order-1">
+              <div className="sticky top-24 space-y-8">
+                {/* Table of Contents */}
+                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                  <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <List className="h-4 w-4" /> Table of Contents
+                  </h3>
+                  <nav className="space-y-3">
+                    {post.toc.map((item) => (
+                      <a 
+                        key={item.id} 
+                        href={`#${item.id}`} 
+                        className="block text-sm text-slate-500 hover:text-primary font-medium transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+
+                {/* Social Share */}
+                <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                  <h3 className="font-bold text-slate-900 mb-4 text-sm uppercase tracking-widest">Share Article</h3>
+                  <div className="flex gap-3">
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Facebook className="h-5 w-5" /></Button>
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Twitter className="h-5 w-5" /></Button>
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Linkedin className="h-5 w-5" /></Button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            {/* Main Content Area (Right) */}
+            <div className="flex-1 order-1 lg:order-2">
+              <div className="relative h-[300px] md:h-[500px] w-full rounded-3xl overflow-hidden mb-12 shadow-sm border">
                 <Image
                   src={post.image}
                   alt={post.title}
@@ -120,12 +160,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
 
               <article 
-                className="prose prose-slate prose-lg max-w-none text-slate-600 leading-relaxed space-y-8"
+                className="prose prose-slate prose-lg max-w-none text-slate-600 leading-relaxed space-y-8 mb-20"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
               {/* FAQs Section */}
-              <div id="faqs" className="mt-20 pt-12 border-t">
+              <div id="faqs" className="pt-12 border-t">
                 <h2 className="text-3xl font-extrabold font-headline mb-8 text-slate-900">Frequently Asked Questions</h2>
                 <Accordion type="single" collapsible className="w-full">
                   {post.faqs.map((faq, index) => (
@@ -139,16 +179,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     </AccordionItem>
                   ))}
                 </Accordion>
-              </div>
-
-              {/* Share Section (Moved below content since sidebar is gone) */}
-              <div className="mt-12 pt-8 border-t flex items-center justify-between">
-                <div className="text-sm font-bold text-slate-900 uppercase tracking-widest">Share this post</div>
-                <div className="flex gap-3">
-                  <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Facebook className="h-5 w-5" /></Button>
-                  <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Twitter className="h-5 w-5" /></Button>
-                  <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-slate-200 hover:bg-slate-50"><Linkedin className="h-5 w-5" /></Button>
-                </div>
               </div>
             </div>
           </div>
