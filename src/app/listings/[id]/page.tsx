@@ -1,4 +1,7 @@
-import React from 'react';
+
+"use client"
+
+import React, { use } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
@@ -18,6 +21,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 interface ListingDetailsPageProps {
   params: Promise<{
@@ -25,8 +29,9 @@ interface ListingDetailsPageProps {
   }>;
 }
 
-export default async function ListingDetailsPage({ params }: ListingDetailsPageProps) {
-  const { id } = await params;
+export default function ListingDetailsPage({ params }: ListingDetailsPageProps) {
+  const router = useRouter();
+  const { id } = use(params);
 
   // Mock listing data - in real app, fetch from Firestore
   const listing = {
@@ -61,13 +66,16 @@ export default async function ListingDetailsPage({ params }: ListingDetailsPageP
               <span>/</span>
               <span className="text-primary">{listing.businessName}</span>
             </div>
-            {/* Back Button */}
-            <Link href="javascript:history.back()">
-              <Button variant="ghost" size="sm" className="gap-2 font-bold text-slate-600">
-                <ArrowLeft className="h-4 w-4" />
-                Back to Results
-              </Button>
-            </Link>
+            {/* Back Button - Fixed Javascript Error */}
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="gap-2 font-bold text-slate-600 hover:text-primary"
+              onClick={() => router.back()}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Results
+            </Button>
           </div>
         </div>
 
