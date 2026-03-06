@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,13 +15,20 @@ import {
   Code,
   Layout,
   Share2,
-  Database
+  Database,
+  Upload
 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 
 export default function AdminSettingsPage() {
   const { toast } = useToast();
+  const fileInputs = {
+    logo: useRef<HTMLInputElement>(null),
+    favicon: useRef<HTMLInputElement>(null),
+    ogImage: useRef<HTMLInputElement>(null)
+  };
+
   const [formData, setFormData] = useState({
     siteName: 'VentureVista',
     siteTagline: 'Connect with the Best Businesses Globally',
@@ -41,6 +48,20 @@ export default function AdminSettingsPage() {
       title: "Settings Saved",
       description: "Platform identity, SEO, and scripts have been updated successfully."
     });
+  };
+
+  const handleFileUpload = (field: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setFormData({
+        ...formData,
+        [field]: `https://picsum.photos/seed/${file.name}/1200/800`
+      });
+      toast({
+        title: "File Uploaded",
+        description: `${file.name} set as ${field}.`,
+      });
+    }
   };
 
   return (
@@ -76,22 +97,37 @@ export default function AdminSettingsPage() {
                   className="bg-[#0f172a] border-slate-700 text-white" 
                 />
               </div>
+              
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-400">Logo URL</label>
-                <Input 
-                  value={formData.logoUrl}
-                  onChange={(e) => setFormData({...formData, logoUrl: e.target.value})}
-                  className="bg-[#0f172a] border-slate-700 text-white" 
-                />
+                <label className="text-sm font-bold text-slate-400">Logo URL / Upload</label>
+                <div className="flex gap-2">
+                  <Input 
+                    value={formData.logoUrl}
+                    onChange={(e) => setFormData({...formData, logoUrl: e.target.value})}
+                    className="bg-[#0f172a] border-slate-700 text-white flex-1" 
+                  />
+                  <input type="file" ref={fileInputs.logo} className="hidden" accept="image/*" onChange={handleFileUpload('logoUrl')} />
+                  <Button type="button" variant="outline" className="border-slate-700 bg-slate-800 hover:bg-slate-700" onClick={() => fileInputs.logo.current?.click()}>
+                    <Upload className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
+
               <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-400">Favicon URL</label>
-                <Input 
-                  value={formData.faviconUrl}
-                  onChange={(e) => setFormData({...formData, faviconUrl: e.target.value})}
-                  className="bg-[#0f172a] border-slate-700 text-white" 
-                />
+                <label className="text-sm font-bold text-slate-400">Favicon URL / Upload</label>
+                <div className="flex gap-2">
+                  <Input 
+                    value={formData.faviconUrl}
+                    onChange={(e) => setFormData({...formData, faviconUrl: e.target.value})}
+                    className="bg-[#0f172a] border-slate-700 text-white flex-1" 
+                  />
+                  <input type="file" ref={fileInputs.favicon} className="hidden" accept="image/*" onChange={handleFileUpload('faviconUrl')} />
+                  <Button type="button" variant="outline" className="border-slate-700 bg-slate-800 hover:bg-slate-700" onClick={() => fileInputs.favicon.current?.click()}>
+                    <Upload className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
+
               <div className="space-y-2 pt-2">
                 <label className="text-sm font-bold text-slate-400">Tagline / Header Text</label>
                 <Textarea 
@@ -178,12 +214,18 @@ export default function AdminSettingsPage() {
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-400">OG Image URL</label>
-                    <Input 
-                      value={formData.ogImage}
-                      onChange={(e) => setFormData({...formData, ogImage: e.target.value})}
-                      className="bg-[#0f172a] border-slate-700 text-white" 
-                    />
+                    <label className="text-sm font-bold text-slate-400">OG Image URL / Upload</label>
+                    <div className="flex gap-2">
+                      <Input 
+                        value={formData.ogImage}
+                        onChange={(e) => setFormData({...formData, ogImage: e.target.value})}
+                        className="bg-[#0f172a] border-slate-700 text-white flex-1" 
+                      />
+                      <input type="file" ref={fileInputs.ogImage} className="hidden" accept="image/*" onChange={handleFileUpload('ogImage')} />
+                      <Button type="button" variant="outline" className="border-slate-700 bg-slate-800 hover:bg-slate-700" onClick={() => fileInputs.ogImage.current?.click()}>
+                        <Upload className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-bold text-slate-400">OG Description</label>

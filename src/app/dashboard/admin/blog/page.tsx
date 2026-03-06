@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,7 +25,8 @@ import {
   Heading2,
   Type,
   PlusCircle,
-  MinusCircle
+  MinusCircle,
+  Upload
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -81,6 +82,7 @@ const initialPosts: Post[] = [
 
 export default function AdminBlogPage() {
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [view, setView] = useState<'LIST' | 'EDITOR'>('LIST');
   const [editingPost, setEditingPost] = useState<Post | null>(null);
@@ -96,6 +98,8 @@ export default function AdminBlogPage() {
     faqs: [{ question: '', answer: '' }]
   });
 
+  const [currentImageUrl, setCurrentImageUrl] = useState('');
+
   const handleOpenCreate = () => {
     setEditingPost(null);
     setFormData({ 
@@ -107,6 +111,7 @@ export default function AdminBlogPage() {
       status: 'LIVE',
       faqs: [{ question: '', answer: '' }]
     });
+    setCurrentImageUrl('');
     setView('EDITOR');
   };
 
@@ -121,6 +126,7 @@ export default function AdminBlogPage() {
       status: post.status,
       faqs: post.faqs.length > 0 ? post.faqs : [{ question: '', answer: '' }]
     });
+    setCurrentImageUrl(post.image);
     setView('EDITOR');
   };
 
@@ -138,7 +144,8 @@ export default function AdminBlogPage() {
     if (editingPost) {
       setPosts(posts.map(p => p.id === editingPost.id ? { 
         ...p, 
-        ...formData 
+        ...formData,
+        image: currentImageUrl || p.image
       } : p));
       toast({ title: "Post Updated", description: "Changes have been saved successfully." });
     } else {
@@ -147,7 +154,7 @@ export default function AdminBlogPage() {
         ...formData,
         date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
         author: 'Hardeep',
-        image: `https://picsum.photos/seed/blog-new-${Date.now()}/600/400`,
+        image: currentImageUrl || `https://picsum.photos/seed/blog-new-${Date.now()}/600/400`,
       };
       setPosts([newPost, ...posts]);
       toast({ title: "Post Created", description: "Your new article is now live." });
@@ -169,6 +176,19 @@ export default function AdminBlogPage() {
     const newFaqs = [...formData.faqs];
     newFaqs[index][field] = value;
     setFormData({ ...formData, faqs: newFaqs });
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      // In a real app, you'd upload this to a server
+      // For this prototype, we'll simulate an upload with a placeholder
+      setCurrentImageUrl(`https://picsum.photos/seed/${file.name}/1200/800`);
+      toast({
+        title: "Image Uploaded",
+        description: `${file.name} has been processed.`,
+      });
+    }
   };
 
   if (view === 'EDITOR') {
@@ -347,16 +367,35 @@ export default function AdminBlogPage() {
               </CardHeader>
               <CardContent className="p-8 space-y-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-400">Featured Image URL</label>
+                  <label className="text-sm font-bold text-slate-400">Featured Image</label>
                   <div className="flex gap-2">
                     <Input 
                       placeholder="https://images.unsplash..." 
                       className="bg-[#0f172a] border-slate-700 flex-1"
-                      disabled
-                      value={editingPost?.image || "Automatic Placeholder"}
+                      value={currentImageUrl}
+                      onChange={(e) => setCurrentImageUrl(e.target.value)}
                     />
-                    <Button variant="outline" className="shrink-0 border-slate-700"><ImageIcon className="h-4 w-4" /></Button>
+                    <input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      className="hidden" 
+                      accept="image/*"
+                      onChange={handleFileUpload}
+                    />
+                    <Button 
+                      variant="outline" 
+                      className="shrink-0 border-slate-700 bg-[#1e293b] hover:bg-slate-800"
+                      onClick={() => fileInputRef.current?.click()}
+                      title="Upload Image"
+                    >
+                      <Upload className="h-4 w-4" />
+                    </Button>
                   </div>
+                  {currentImageUrl && (
+                    <div className="mt-2 rounded-xl overflow-hidden border border-slate-700 bg-[#0f172a]">
+                      <img src={currentImageUrl} alt="Preview" className="w-full h-32 object-cover" />
+                    </div>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-slate-400">Summary / Excerpt</label>
@@ -448,7 +487,7 @@ export default function AdminBlogPage() {
                   <div className="flex items-center justify-between border-t border-slate-800 pt-6">
                     <div className="flex items-center gap-3">
                       <div className="h-8 w-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold">H</div>
-                      <span className="text-xs font-bold text-slate-300">{post.author}</span>
+                      <span className="text-xs font-bold text-slate-300">Hardeep</span>
                     </div>
                     <Badge 
                       variant="outline" 
